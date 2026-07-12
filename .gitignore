@@ -1,0 +1,7 @@
+# Credentials - never commit this file
+secrets.h
+
+# Arduino build artifacts
+*.hex
+*.bin
+build/

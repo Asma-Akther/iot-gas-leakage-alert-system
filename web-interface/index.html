@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Live Gas Monitor</title>
+  <style>
+    body { font-family: Arial; text-align: center; padding-top: 50px; }
+    h1 { font-size: 30px; }
+    #gasValue { font-size: 24px; color: green; }
+  </style>
+</head>
+<body>
+  <h1>🔥 Live Gas Monitor</h1>
+  <p><strong>Gas Level:</strong> <span id="gasValue">--</span></p>
+  <script>
+    function fetchGasValue() {
+      fetch('/gas')
+        .then(response => response.text())
+        .then(data => {
+          const value = parseInt(data);
+          const display = document.getElementById('gasValue');
+          display.textContent = value;
+
+          if (value > 500) {
+            display.style.color = 'red';
+            alert("⚠️ Gas Leak Detected!");
+          } else {
+            display.style.color = 'green';
+          }
+        })
+        .catch(error => {
+          console.error("Error fetching gas value:", error);
+        });
+    }
+    setInterval(fetchGasValue, 2000);
+  </script>
+</body>
+</html>
